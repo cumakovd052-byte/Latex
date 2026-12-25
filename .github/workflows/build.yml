@@ -5,7 +5,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q pocketpal-ai-katex-enabled.zip
+      - name: Unzip
+        run: |
+          unzip -q pocketpal-ai-katex-enabled.zip
+          chmod +x pocketpal-ai-main/scripts/*.sh pocketpal-ai-main/android/gradlew
       - uses: actions/setup-node@v4
         with:
           node-version: '22.21.0'
